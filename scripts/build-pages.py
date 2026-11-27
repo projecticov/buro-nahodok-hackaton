@@ -13,7 +13,7 @@ FILES = [
 ]
 for name in FILES: shutil.copy2(ROOT/name, OUT/name)
 shutil.copytree(ROOT/'rauka-source', OUT/'rauka-source')
-api = os.environ.get('API_BASE_URL','').strip().rstrip('/')
+api = os.environ.get('API_BASE_URL','').strip().rstrip('/') or 'https://detektiv-smyslov-api.warfacewtat.workers.dev'
 # API_BASE_URL is a public URL, not a credential. JSON encoding prevents JS injection.
 import json
 (OUT/'api-config.js').write_text('window.DETECTIVE_API_BASE = '+json.dumps(api)+';\n',encoding='utf-8')

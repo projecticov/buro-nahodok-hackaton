@@ -1,4 +1,4 @@
-const CACHE='meaning-detective-v14';
+const CACHE='meaning-detective-v15';
 const RAUKA_IMAGES=['1.webp','2.webp','3.webp','4.webp','5.png','6.png','7.webp','8.webp','10.webp','11.webp','12.webp','13.webp','14.webp','15.png','16.webp','17.webp','18.png','19.png','20.png'].map(x=>`./rauka-source/img/${x}`);
 const CORE=['./','./index.html','./styles.css','./material.css','./content.js','./rauka-content.js','./api-config.js','./adaptive.js','./app.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./rauka-source/blocks.js','./rauka-source/wax-case.js',...RAUKA_IMAGES];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()))});
