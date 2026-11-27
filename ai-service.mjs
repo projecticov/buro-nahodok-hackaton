@@ -1,6 +1,6 @@
 // Ordered fallback chain: try the preferred model first; fall through on errors,
 // empty candidates, timeouts, or an invalid review payload.
-const MODELS=['models/gemini-3.6-flash','models/gemini-3.5-flash-lite','models/gemini-3-flash-preview'];
+const MODELS=['models/gemini-3.5-flash-lite','models/gemini-3.6-flash','models/gemini-3-flash-preview'];
 const MODEL=MODELS[0];
 const API='https://generativelanguage.googleapis.com/v1beta';
 const cors={'content-type':'application/json; charset=utf-8','cache-control':'no-store','access-control-allow-origin':'*','access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'content-type'};
@@ -23,7 +23,7 @@ export async function handleAi(request,apiKey){
  const failures=[];
  for(const model of MODELS){
   let upstream;
-  try{upstream=await fetch(`${API}/${model}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify(payload),signal:AbortSignal.timeout(18000)})}
+  try{upstream=await fetch(`${API}/${model}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':apiKey},body:JSON.stringify(payload),signal:AbortSignal.timeout(8000)})}
   catch(e){failures.push({model,reason:e?.name==='TimeoutError'?'timeout':'network'});continue}
   const body=await upstream.json().catch(()=>({}));
   if(!upstream.ok){failures.push({model,status:upstream.status});continue}
