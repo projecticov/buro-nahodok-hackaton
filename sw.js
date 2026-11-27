@@ -1,0 +1,6 @@
+const CACHE='meaning-detective-v14';
+const RAUKA_IMAGES=['1.webp','2.webp','3.webp','4.webp','5.png','6.png','7.webp','8.webp','10.webp','11.webp','12.webp','13.webp','14.webp','15.png','16.webp','17.webp','18.png','19.png','20.png'].map(x=>`./rauka-source/img/${x}`);
+const CORE=['./','./index.html','./styles.css','./material.css','./content.js','./rauka-content.js','./api-config.js','./adaptive.js','./app.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./rauka-source/blocks.js','./rauka-source/wax-case.js',...RAUKA_IMAGES];
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;event.respondWith(caches.match(req,{ignoreSearch:true}).then(hit=>hit||fetch(req).then(res=>{if(res.ok){const copy=res.clone();caches.open(CACHE).then(cache=>cache.put(req,copy))}return res}).catch(()=>caches.match('./index.html'))))});

@@ -1,0 +1,11 @@
+name = "detektiv-smyslov-api"
+main = "worker.js"
+compatibility_date = "2026-11-25"
+workers_dev = true
+
+[vars]
+# GitHub Pages project site origin (no repository path).
+ALLOWED_ORIGIN = "https://projecticov.github.io"
+
+# Set GEMINI_API_KEY only through `wrangler secret put` or GitHub Actions secret.
+# No D1 is required for the current release: learning progress and ranking stay on-device.
