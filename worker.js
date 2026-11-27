@@ -1,5 +1,5 @@
 // Cloudflare Worker API: catalog + privacy-minimized Gemini tutor. Store GEMINI_API_KEY as a Worker secret.
-import {handleAi,MODEL} from './ai-service.mjs';
+import {handleAi,MODEL,MODELS} from './ai-service.mjs';
 const limited=new Map();
 function limitedRequest(request){const ip=request.headers.get('CF-Connecting-IP')||'unknown',now=Date.now(),old=limited.get(ip)||[];const recent=old.filter(t=>now-t<60000);if(recent.length>=12)return true;recent.push(now);limited.set(ip,recent);return false}
 export default {
@@ -11,7 +11,7 @@ export default {
   if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
   if(url.pathname==='/api/health'&&request.method==='GET'){
    let db='unbound';try{if(env.DB){await env.DB.prepare('SELECT 1').first();db='connected'}}catch{db='error'}
-   return Response.json({ok:true,service:'meaning-detective-api',db,aiConfigured:!!env.GEMINI_API_KEY,model:MODEL,version:'0.2.0'},{headers});
+   return Response.json({ok:true,service:'meaning-detective-api',db,aiConfigured:!!env.GEMINI_API_KEY,model:MODEL,modelFallbacks:MODELS,version:'0.3.0'},{headers});
   }
   if(url.pathname==='/api/ai/coach'){
    if(limitedRequest(request))return Response.json({error:'rate_limited'},{status:429,headers});
