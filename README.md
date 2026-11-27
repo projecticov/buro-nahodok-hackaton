@@ -31,8 +31,12 @@ node --check ai-service.mjs
 node --check dev-server.mjs
 ```
 
-## Cloudflare
-`worker.js`, `ai-service.mjs`, `schema.sql` и `wrangler.toml` готовы как scaffold. Для развёртывания каталога D1 нужно создать базу и заменить placeholder `database_id`; для ИИ достаточно задать Worker secret. В проекте не создавались облачные ресурсы и ничего не публиковалось в аккаунте.
+## GitHub Pages + Cloudflare
+Frontend публикуется GitHub Actions в Pages (`https://projecticov.github.io/buro-nahodok-hackaton/`). Worker-код: `worker.js` + `ai-service.mjs`; deployment workflow расположен в `.github/workflows/worker.yml`.
+
+D1 `buro-nahodok` создан в Cloudflare; `database_id` уже прописан в `wrangler.toml`, а таблицы из `schema.sql` применены. D1 сейчас нужен для API каталога контент-паков; прогресс и адаптивный профиль ученика остаются локальными и работают офлайн.
+
+Для подключения AI добавьте GitHub Actions secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` и `GEMINI_API_KEY`, запустите workflow **Deploy Cloudflare Worker API**, затем задайте GitHub Actions variable `API_BASE_URL` на адрес Worker и повторно запустите Pages workflow. Не храните Cloudflare/Gemini секреты в исходниках или сообщениях.
 
 ## Права на контент
 В папке `rauka-source/` сохранены исходные файлы присланного архива и изображения, а `rauka-content.js` преобразует уроки в формат платформы. В 27 блоках и пяти эпизодах воскового Стэна есть материалы по «Гравити Фолз»; у пользовательского/коммерческого релиза потребуется проверить лицензирование персонажей и изображений.

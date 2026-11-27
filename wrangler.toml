@@ -8,4 +8,8 @@ workers_dev = true
 ALLOWED_ORIGIN = "https://projecticov.github.io"
 
 # Set GEMINI_API_KEY only through `wrangler secret put` or GitHub Actions secret.
-# No D1 is required for the current release: learning progress and ranking stay on-device.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "buro-nahodok"
+database_id = "79b3b1d7-04b5-4c82-9fe3-f4e9b1362542"

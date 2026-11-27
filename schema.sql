@@ -16,5 +16,3 @@ CREATE TABLE IF NOT EXISTS content_items (
   sort_order INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_content_items_pack_lesson ON content_items(pack_id, lesson_id, sort_order);
-INSERT OR IGNORE INTO content_packs(pack_id,title,version,language,lesson_count,published)
-VALUES ('ru-core','Детектив смыслов · Стартовый архив','1.0.0','ru',3,1);
